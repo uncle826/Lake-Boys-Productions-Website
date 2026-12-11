@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lake Boys Productions</title>
+<meta name="description" content="Lake Boys Productions: videos, projects and fun things we build. Watch on YouTube and try our SmartPass project.">
+<meta name="theme-color" content="#0a2463">
+<meta property="og:title" content="Lake Boys Productions">
+<meta property="og:description" content="Videos, projects and fun things we build. Watch on YouTube and try our SmartPass project.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="lakeboys-favicon.svg">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #8fa9c9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect width='8' height='8' fill='%238fa9c9'/%3E%3Cpath d='M0 0h4v4H0zM4 4h4v4H4z' fill='%2387a2c3'/%3E%3C/svg%3E");
+    font-family: Verdana, Tahoma, Geneva, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #1a1a1a;
+    padding: 18px 10px;
+  }
+  a { color: #0033cc; }
+  a:visited { color: #551a8b; }
+  a:hover { color: #cc0000; }
+
+  /* page shell */
+  .page {
+    max-width: 920px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #0a2463;
+    box-shadow: 4px 4px 0 #4a6587;
+  }
+
+  /* header */
+  .masthead {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: linear-gradient(#1d4fa8, #0a2463);
+    border-bottom: 3px solid #f2c14e;
+    color: #fff;
+  }
+  .masthead svg { width: 56px; height: 56px; flex: 0 0 auto; border: 2px solid #fff; }
+  .masthead h1 {
+    margin: 0;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 0 #000;
+  }
+  .masthead h1 span { color: #f2c14e; }
+  .masthead p { margin: 2px 0 0; font-size: 12px; color: #cfe0ff; }
+
+  /* nav bar */
+  .navbar {
+    display: flex;
+    flex-wrap: wrap;
+    background: linear-gradient(#f4f4f4, #d4d4d4);
+    border-bottom: 1px solid #808080;
+  }
+  .navbar a {
+    display: block;
+    padding: 6px 16px;
+    font-weight: bold;
+    font-size: 12px;
+    color: #0a2463;
+    text-decoration: none;
+    border-right: 1px solid #a0a0a0;
+    border-left: 1px solid #ffffff;
+  }
+  .navbar a:hover { background: #0a2463; color: #fff; }
+
+  .marquee {
+    background: #fffbe0;
+    border-bottom: 1px solid #c8b560;
+    padding: 4px 10px;
+    font-size: 11px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee span { display: inline-block; padding-left: 100%; animation: scroll 22s linear infinite; }
+  @keyframes scroll { to { transform: translateX(-100%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee span { animation: none; padding-left: 0; }
+  }
+
+  /* two column layout */
+  .layout { display: flex; gap: 12px; padding: 12px; align-items: flex-start; }
+  .sidebar { width: 210px; flex: 0 0 210px; }
+  .main { flex: 1; min-width: 0; }
+
+  /* boxes */
+  .box { border: 1px solid #5a7ab0; margin-bottom: 12px; background: #fff; }
+  .box-title {
+    margin: 0;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(#3f6fc4, #1d4fa8);
+    border-bottom: 1px solid #0a2463;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .box-body { padding: 10px; }
+  .box-body p:first-child { margin-top: 0; }
+  .box-body p:last-child { margin-bottom: 0; }
+
+  .sidebar ul { list-style: none; margin: 0; padding: 0; }
+  .sidebar li { border-bottom: 1px dotted #9db0d0; }
+  .sidebar li:last-child { border-bottom: 0; }
+  .sidebar li a { display: block; padding: 5px 4px 5px 16px; text-decoration: none; position: relative; }
+  .sidebar li a::before { content: "\00BB"; position: absolute; left: 4px; color: #1d4fa8; }
+  .sidebar li a:hover { background: #e8eef9; text-decoration: underline; }
+  .sidebar .small { font-size: 11px; color: #444; }
+
+  h2.page-title {
+    margin: 0 0 8px;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+    font-size: 20px;
+    color: #0a2463;
+    border-bottom: 2px solid #0a2463;
+  }
+
+  /* buttons: square and beveled */
+  .btn {
+    display: inline-block;
+    padding: 4px 12px;
+    margin: 2px 4px 2px 0;
+    font-family: Tahoma, Verdana, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    color: #000 !important;
+    text-decoration: none;
+    background: linear-gradient(#ffffff, #d6d6d6);
+    border: 2px outset #e0e0e0;
+    border-radius: 0;
+  }
+  .btn:hover { background: linear-gradient(#fffbe0, #f2d77e); }
+  .btn:active { border-style: inset; }
+  .btn-blue { color: #fff !important; background: linear-gradient(#3f6fc4, #1d4fa8); border-color: #6d93d6; }
+  .btn-blue:hover { background: linear-gradient(#5584d6, #2a5cb8); }
+  .btn-red { color: #fff !important; background: linear-gradient(#e43a2f, #b5160d); border-color: #f07068; }
+  .btn-red:hover { background: linear-gradient(#f04a3f, #c8251b); }
+
+  /* three column "find us" table */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .grid3 .box { margin-bottom: 0; display: flex; flex-direction: column; }
+  .grid3 .box-body { flex: 1; display: flex; flex-direction: column; }
+  .grid3 .box-body p { flex: 1; }
+
+  /* smartpass section */
+  .sp-wrap { display: flex; gap: 14px; align-items: flex-start; }
+  .sp-wrap ul { margin: 8px 0 10px; padding-left: 20px; list-style: square; }
+  .sp-wrap li { margin-bottom: 3px; }
+  .mock {
+    flex: 0 0 180px;
+    border: 2px inset #c0c0c0;
+    background: #e8e8e8;
+    padding: 10px;
+    text-align: center;
+    font-family: Tahoma, sans-serif;
+  }
+  .mock b { display: block; font-size: 14px; }
+  .mock small { display: block; color: #555; font-size: 10px; margin-bottom: 8px; }
+  .mock .timer {
+    font-family: "Courier New", monospace;
+    font-size: 30px;
+    font-weight: bold;
+    color: #33ff66;
+    background: #000;
+    border: 2px inset #808080;
+    padding: 4px 0;
+    margin-bottom: 8px;
+  }
+  .mock .end { display: block; padding: 4px; background: linear-gradient(#e43a2f, #b5160d); color: #fff; font-weight: bold; font-size: 12px; border: 2px outset #f07068; }
+
+  .hr { border: 0; border-top: 1px solid #c0c0c0; border-bottom: 1px solid #fff; margin: 10px 0; }
+
+  /* footer */
+  .footer {
+    background: linear-gradient(#e8e8e8, #c8c8c8);
+    border-top: 1px solid #808080;
+    padding: 8px 12px;
+    font-size: 11px;
+    text-align: center;
+    color: #333;
+  }
+  .footer a { margin: 0 6px; }
+  .counter {
+    display: inline-block;
+    margin-top: 6px;
+    font-family: "Courier New", monospace;
+    background: #000;
+    color: #33ff66;
+    padding: 1px 6px;
+    border: 2px inset #808080;
+    letter-spacing: 2px;
+  }
+
+  /* small screens */
+  @media (max-width: 760px) {
+    body { padding: 0; }
+    .page { box-shadow: none; border: 0; }
+    .layout { flex-direction: column-reverse; }
+    .sidebar { width: 100%; flex: 1 1 auto; }
+    .grid3 { grid-template-columns: 1fr; }
+    .sp-wrap { flex-direction: column; }
+    .mock { flex: 0 0 auto; width: 100%; max-width: 240px; }
+    .masthead h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="page" id="top">
+
+  <header class="masthead">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3aa8ff"/><stop offset="1" stop-color="#0e4bc0"/></linearGradient></defs><rect width="64" height="64" fill="url(#lb1)"/><path d="M24 17.5v17a1 1 0 0 0 1.5.9l14.2-8.5a1 1 0 0 0 0-1.8L25.5 16.6a1 1 0 0 0-1.5.9z" fill="#fff"/><path d="M0 45c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 10-4 5 4 10 4V64H0z" fill="#fff" opacity=".92"/><path d="M0 52c5 0 5-3.5 10-3.5s5 3.5 10 3.5 5-3.5 10-3.5 5 3.5 10 3.5 5-3.5 10-3.5 5 3.5 10 3.5V64H0z" fill="#bfe3ff" opacity=".9"/></svg>
+    <div>
+      <h1>Lake Boys <span>Productions</span></h1>
+      <p>Videos, projects and fun things we build.</p>
+    </div>
+  </header>
+
+  <nav class="navbar" aria-label="Main">
+    <a href="#top">Home</a>
+    <a href="#find-us">Find Us</a>
+    <a href="#smartpass">SmartPass</a>
+    <a href="#watch">YouTube</a>
+  </nav>
+
+  <div class="marquee"><span>&#9733; Welcome to the official Lake Boys Productions website! &#9733; New videos on our YouTube channel &#9733; Try out our SmartPass project &#9733;</span></div>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="box">
+        <h3 class="box-title">Links</h3>
+        <ul>
+          <li><a href="https://www.youtube.com/@TheLakeBoysProductions" target="_blank" rel="noopener">YouTube Channel</a></li>
+          <li><a href="https://mysmartpass.garnerj826.workers.dev/student-signin">SmartPass: Students</a></li>
+          <li><a href="https://mysmartpass.garnerj826.workers.dev/teacher-signin">SmartPass: Teachers</a></li>
+          <li><a href="https://www.smartpass.app" target="_blank" rel="noopener">The Real SmartPass</a></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3 class="box-title">About Us</h3>
+        <div class="box-body small">
+          <p>Lake Boys Productions makes videos and builds fun projects. Thanks for stopping by!</p>
+        </div>
+      </div>
+      <div class="box">
+        <h3 class="box-title">Site Info</h3>
+        <div class="box-body small">
+          <p>Last updated: <span id="updated">December 2026</span></p>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <div class="box">
+        <h3 class="box-title">Welcome Aboard</h3>
+        <div class="box-body">
+          <p><b>Welcome to Lake Boys Productions!</b> Come watch what we're up to on YouTube, and try out our SmartPass project.</p>
+          <a class="btn btn-red" href="https://www.youtube.com/@TheLakeBoysProductions" target="_blank" rel="noopener">&#9654; Watch on YouTube</a>
+          <a class="btn" href="#smartpass">Try SmartPass</a>
+        </div>
+      </div>
+
+      <section id="find-us">
+        <h2 class="page-title">Find Us</h2>
+        <p>Everything in one place: our channel, and the projects we've built.</p>
+        <div class="grid3">
+          <div class="box">
+            <h3 class="box-title">YouTube</h3>
+            <div class="box-body">
+              <p>New videos from Lake Boys Productions. Hit subscribe so you never miss one.</p>
+              <div><a class="btn btn-red" href="https://www.youtube.com/@TheLakeBoysProductions" target="_blank" rel="noopener">Visit the channel</a></div>
+            </div>
+          </div>
+          <div class="box">
+            <h3 class="box-title">SmartPass</h3>
+            <div class="box-body">
+              <p>Our digital hall pass project. Students make passes, teachers keep track.</p>
+              <div>
+                <a class="btn btn-blue" href="https://mysmartpass.garnerj826.workers.dev/student-signin">Student sign in</a>
+                <a class="btn" href="https://mysmartpass.garnerj826.workers.dev/teacher-signin">Teacher sign in</a>
+              </div>
+            </div>
+          </div>
+          <div class="box">
+            <h3 class="box-title">The Real SmartPass</h3>
+            <div class="box-body">
+              <p>Our project is inspired by Raptor SmartPass. Check out the real thing.</p>
+              <div><a class="btn" href="https://www.smartpass.app" target="_blank" rel="noopener">Visit smartpass.app</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="hr">
+
+      <section id="smartpass">
+        <h2 class="page-title">Meet Our SmartPass</h2>
+        <div class="sp-wrap">
+          <div>
+            <p>A hall pass system we built from scratch: students start a pass in a couple of clicks, and teachers see everything as it happens.</p>
+            <ul>
+              <li>Digital hall passes with a countdown timer</li>
+              <li>A teacher dashboard with a live hall monitor</li>
+              <li>Pass limits, requests and emergency mode</li>
+              <li>Analytics to see how passes get used</li>
+            </ul>
+            <a class="btn btn-blue" href="https://mysmartpass.garnerj826.workers.dev/student-signin">Student sign in</a>
+            <a class="btn" href="https://mysmartpass.garnerj826.workers.dev/teacher-signin">Teacher sign in</a>
+          </div>
+          <div class="mock" aria-hidden="true">
+            <b>Restroom</b>
+            <small>Round-trip &middot; from Room 214</small>
+            <div class="timer">4:32</div>
+            <span class="end">End Pass</span>
+          </div>
+        </div>
+      </section>
+
+      <hr class="hr">
+
+      <section id="watch">
+        <div class="box">
+          <h3 class="box-title">Watch Lake Boys Productions</h3>
+          <div class="box-body">
+            <p>Videos, projects and more, all on our YouTube channel. Subscribe and hit the bell to catch every new upload.</p>
+            <a class="btn btn-red" href="https://www.youtube.com/@TheLakeBoysProductions" target="_blank" rel="noopener">&#9654; Go to YouTube</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>
+      <a href="https://www.youtube.com/@TheLakeBoysProductions" target="_blank" rel="noopener">YouTube</a> |
+      <a href="https://mysmartpass.garnerj826.workers.dev/student-signin">SmartPass</a> |
+      <a href="https://www.smartpass.app" target="_blank" rel="noopener">smartpass.app</a> |
+      <a href="#top">Back to top</a>
+    </div>
+    <div>&copy; <span id="year">2026</span> Lake Boys Productions. All rights reserved.</div>
+    <div class="counter" aria-hidden="true">000427</div>
+  </footer>
+
+</div>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
